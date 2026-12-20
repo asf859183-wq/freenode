@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run FreeNode directly:  ./freenode            (dev mode, dry-run VMs unless FN_DRY_RUN=0)
+cd "$(dirname "$(readlink -f "$0")")"
+export FN_DRY_RUN="${FN_DRY_RUN:-1}"
+export FREENODE_DB="${FREENODE_DB:-$PWD/freenode.db}"
+exec python3 server.py
